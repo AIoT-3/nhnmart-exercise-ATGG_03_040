@@ -33,11 +33,11 @@ public class EnteringQueue {
 
     //기본 대기열 QueueSize = 100명
     private static final int DEFAULT_CAPACITY = 100;
-    private int capacity;
+    private final int capacity;
     public EnteringQueue(){
         // TODO#3-1 기본 생성자 구현, capacity = DEFAULT_CAPACITY입니다.
         this.capacity = DEFAULT_CAPACITY;
-        this.queue = new ArrayBlockingQueue<>(DEFAULT_CAPACITY);
+        this.queue = new LinkedList<>();
     }
 
     public EnteringQueue(int capacity) {
@@ -47,7 +47,7 @@ public class EnteringQueue {
         }
         // TODO#3-3 capacity와 queue를 초기화합니다.
         this.capacity = capacity;
-        this.queue = new ArrayBlockingQueue<>(DEFAULT_CAPACITY);
+        this.queue = new LinkedList<>();
 
     }
 
@@ -55,11 +55,10 @@ public class EnteringQueue {
         /* TODO#3-4 대기열에 고객을 추가하는 메서드를 구현합니다.
            - queue.size() >= capacity이면 대기할 수 있도록 구현합니다.
         */
-        synchronized (queue) {
 
             while ( queue.size() >= capacity ) {
                 try {
-                    queue.wait();
+                    wait();
                 } catch (InterruptedException e) {
                     log.debug(e.getMessage());
                 }
@@ -67,31 +66,31 @@ public class EnteringQueue {
             queue.add(customer);
 
             // TODO#3-5 queue에 고객을 추가하고 대기하고 있는 Thread를 깨웁니다.
-            queue.notifyAll();
+            notifyAll();
         }
-    }
+
 
     public synchronized Customer getCustomer() {
-        // TODO#3-6 queue가 비어 있다면 대기합니다.
-        synchronized (queue) {
+        // TODO#3-6 queue가 *비어 있다면* 대기합니다.
 
             while ( queue.isEmpty() ) {
                 try {
-                    queue.wait();
+                    wait();
                 } catch (InterruptedException e) {
                     log.debug(e.getMessage());
                 }
             }
             // TODO#3-7 queue에서 Customer를 반환합니다. 대기하고 있던 Thread를 깨웁니다.
-            return queue.
-        }
+            Customer customer =  queue.poll(); //지정된 시간 안에 반환할 요소가 없다면, null 이 반환
 
+            notifyAll(); //깨우기
 
+            return customer;
     }
 
     // TODO#3-8 queue size를 반환합니다.
     public int getQueueSize(){
-        return 0;
+        return queue.size();
     }
 
 }
