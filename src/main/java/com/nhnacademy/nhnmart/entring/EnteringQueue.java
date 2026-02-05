@@ -17,6 +17,8 @@ import lombok.extern.slf4j.Slf4j;
 
 import java.util.LinkedList;
 import java.util.Queue;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.BlockingQueue;
 
 /**
  * NHNMart 입장 대기열을 구현합니다.
@@ -35,6 +37,7 @@ public class EnteringQueue {
     public EnteringQueue(){
         // TODO#3-1 기본 생성자 구현, capacity = DEFAULT_CAPACITY입니다.
         this.capacity = DEFAULT_CAPACITY;
+        this.queue = new ArrayBlockingQueue<>(DEFAULT_CAPACITY);
     }
 
     public EnteringQueue(int capacity) {
@@ -44,7 +47,7 @@ public class EnteringQueue {
         }
         // TODO#3-3 capacity와 queue를 초기화합니다.
         this.capacity = capacity;
-        this.queue = new LinkedList<>();
+        this.queue = new ArrayBlockingQueue<>(DEFAULT_CAPACITY);
 
     }
 
@@ -52,16 +55,38 @@ public class EnteringQueue {
         /* TODO#3-4 대기열에 고객을 추가하는 메서드를 구현합니다.
            - queue.size() >= capacity이면 대기할 수 있도록 구현합니다.
         */
+        synchronized (queue) {
 
+            while ( queue.size() >= capacity ) {
+                try {
+                    queue.wait();
+                } catch (InterruptedException e) {
+                    log.debug(e.getMessage());
+                }
+            }
+            queue.add(customer);
 
-        // TODO#3-5 queue에 고객을 추가하고 대기하고 있는 Thread를 깨웁니다.
+            // TODO#3-5 queue에 고객을 추가하고 대기하고 있는 Thread를 깨웁니다.
+            queue.notifyAll();
+        }
     }
 
-    public synchronized Customer getCustomer(){
+    public synchronized Customer getCustomer() {
         // TODO#3-6 queue가 비어 있다면 대기합니다.
+        synchronized (queue) {
 
-        // TODO#3-7 queue에서 Customer를 반환합니다. 대기하고 있던 Thread를 깨웁니다.
-        return null;
+            while ( queue.isEmpty() ) {
+                try {
+                    queue.wait();
+                } catch (InterruptedException e) {
+                    log.debug(e.getMessage());
+                }
+            }
+            // TODO#3-7 queue에서 Customer를 반환합니다. 대기하고 있던 Thread를 깨웁니다.
+            return queue.
+        }
+
+
     }
 
     // TODO#3-8 queue size를 반환합니다.
