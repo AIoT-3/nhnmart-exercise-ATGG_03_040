@@ -43,15 +43,23 @@ public class CartItem implements Serializable {
     }
 
     // TODO#2-10 (productId, quantity)를 기준으로 객체 비교를 하기 위해 equals()를 구현합니다.
-
     @Override
     public boolean equals(Object o) {
+        if (o instanceof CartItem) {
+            CartItem other = (CartItem) o;
+
+            if ( this.productId == other.getProductId() && this.quantity == other.getQuantity()) {
+                return true;
+            } else {
+                return false; // o가 CartItem 이긴 한데 내용과 같지 않다면 return false
+            }
+        }
         return false;
     }
 
     // TODO#2-11 (productId, quantity)를 기준으로 hashCode()를 구현합니다.
     @Override
     public int hashCode() {
-        return 0;
+        return Objects.hash(productId, quantity);
     }
 }
