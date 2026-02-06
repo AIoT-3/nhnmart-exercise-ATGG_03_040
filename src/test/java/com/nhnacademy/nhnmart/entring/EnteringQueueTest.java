@@ -64,6 +64,8 @@ class EnteringQueueTest {
         Customer pollCustomer = enteringQueue.getCustomer();
 
         assertEquals(99,enteringQueue.getQueueSize());
+        // Queue(큐)는 선입선출이 규칙이므로 가장 먼저 넣은 고객이 나와야함
+        assertEquals(1, pollCustomer.getId());
     }
 
     @Test
@@ -96,6 +98,7 @@ class EnteringQueueTest {
         }
 
         // TODO#3-15 enteringQueue의 size가 100인지 검증합니다.
+        assertEquals(100, enteringQueue.getQueueSize());
 
     }
 }
