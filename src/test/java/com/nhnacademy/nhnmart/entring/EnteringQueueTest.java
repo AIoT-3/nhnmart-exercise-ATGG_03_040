@@ -72,15 +72,28 @@ class EnteringQueueTest {
         // TODO#3-12 producer Thread를 구현합니다.
         // id=100, id=101 고객을 추가합니다.
         Thread producer = new Thread( () -> {
-
-        })
-
-//        enteringQueue.addCustomer(new Customer(100,"NHN아카데미100",100000));
-//        enteringQueue.addCustomer(new Customer(101,"NHN아카데미100",100000));
+           log.debug("2초 대기 후 101번 고객 추가");
+            enteringQueue.addCustomer(new Customer(100,"NHN아카데미100",100000));
+            enteringQueue.addCustomer(new Customer(101,"NHN아카데미100",100000));
+        });
+        producer.start();
 
         // TODO#3-13 2초 대기 후 enteringQueue.getCustomer()를 호출하여 소비할 수 있도록 consumer Thread를 구현합니다.
+        Thread consumer = new Thread( () -> {
+            try {
+                Thread.sleep(2000);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+
+            enteringQueue.getCustomer();
+        });
+        consumer.start();
 
         // TODO#3-14 producer 또는 consumer가 실행 중이라면 대기합니다. yield()를 이용해서 구현하세요.
+        while ( producer.isAlive() || consumer.isAlive() ) {
+            Thread.yield();
+        }
 
         // TODO#3-15 enteringQueue의 size가 100인지 검증합니다.
 
