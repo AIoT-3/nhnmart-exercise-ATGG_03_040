@@ -70,20 +70,19 @@ public class EnteringQueue {
 
     public synchronized Customer getCustomer(){
         // TODO#3-6 queue가 비어 있다면 대기합니다.
-        while ( queue.size() = 0 ) {
-
+        while (queue.isEmpty()) {
             try {
                 wait();
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             }
-
         }
 
-        // TODO#3-7 queue에서 customer를 반환합니다. 대기하고 있던 Thread를 깨웁니다.
-        return queue.poll();
-
+        // TODO#3-7 queue에서 customer를 뺍니다.(데리고 나감) 대기하고 있던 Thread를 깨웁니다.
         notifyAll();
+
+        return queue.poll(); //메서드를 즉시 종료하고 값을 뺍니다
+        // 고객을 먼저 빼고 notifyAll() 하게 된다면 고객을 뺌과 동시에 while 문이 종료되므로 깨울 수 없음
     }
 
     // TODO#3-8 queue size를 반환합니다.
