@@ -76,17 +76,19 @@ public class EnteringQueue {
                 wait();
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
-                return;
             }
+
         }
 
         // TODO#3-7 queue에서 customer를 반환합니다. 대기하고 있던 Thread를 깨웁니다.
-       return
+        return queue.poll();
+
+        notifyAll();
     }
 
     // TODO#3-8 queue size를 반환합니다.
     public int getQueueSize(){
-        return 0;
+        return queue.size();
     }
 
 }
