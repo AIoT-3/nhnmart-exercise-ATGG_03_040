@@ -37,8 +37,13 @@ public class CustomerGenerator implements Runnable {
 
     public CustomerGenerator(EnteringQueue enteringQueue) {
         // TODO#4-1 enteringQueue null이면 'IllegalArgumentException'이 발생하는지 검증합니다.
+        if ( enteringQueue == null) {
+            throw new IllegalArgumentException("대기열이 null일 수는 없습니다");
+        }
 
         // TODO#4-2 enteringQueue, atomicId를 0으로 초기화합니다.
+        this.enteringQueue = enteringQueue;
+        this.atomicId = new AtomicLong(1);
 
     }
 
@@ -49,6 +54,18 @@ public class CustomerGenerator implements Runnable {
             - while 조건을 수정하세요.
             - 1초 간격으로 회원을 enteringQueue의 대기열에 등록합니다.
         */
+        while ( !Thread.currentThread().isInterrupted() ) { // 꺠워지지 않을동안
+            try {
+                Customer customer = generate();
+                enteringQueue.addCustomer(customer);
+
+                Thread.sleep(java.time.Duration.ofSeconds(1));
+            } catch (InterruptedException e) {
+                log.debug(e.getMessage());
+                Thread.currentThread().interrupt();
+            }
+        }
+
     }
 
     private Customer generate(){
@@ -58,7 +75,12 @@ public class CustomerGenerator implements Runnable {
             - 회원이름은 랜덤으로 생성됩니다.
                - 회원이름 생성 시 https://github.com/Devskiller/jfairy 이용해서 구현합니다.
          */
+        Fairy fairy = Fairy.create();
+        Person person = fairy.person();
 
-        return null;
+        String name = person.getFullName();
+        long id = atomicId.getAndIncrement();
+
+        return new Customer(id,name,DEFAULT_MONEY);
     }
 }

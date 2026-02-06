@@ -57,8 +57,10 @@ public class EnteringQueue {
             try {
                 wait();
             } catch (InterruptedException e) {
-                throw new RuntimeException(e);
+                Thread.currentThread().interrupt();
+                return;
             }
+
         }
 
         // queue에 고객을 추가하고 대기하고 있는 Thread를 깨웁니다.
