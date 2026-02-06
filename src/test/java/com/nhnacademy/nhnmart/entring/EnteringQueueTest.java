@@ -18,6 +18,8 @@ import org.junit.jupiter.api.*;
 import org.junit.platform.commons.function.Try;
 import org.junit.platform.commons.util.ReflectionUtils;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 @Slf4j
 class EnteringQueueTest {
     EnteringQueue enteringQueue;
@@ -40,20 +42,28 @@ class EnteringQueueTest {
     @DisplayName("default queue capacity = 100")
     void constructorTest_InitCapacity() throws Exception {
         // TODO#3-9 EnteringQueue.class의 capacity 필드가 100인지 검증합니다. (ReflectionUtils 사용)
+        Try<Object> capacity = ReflectionUtils.tryToReadFieldValue(EnteringQueue.class, "capacity", enteringQueue);
 
+        assertEquals(100,(int)capacity.get());
     }
 
     @Test
     void addCustomer() throws Exception {
         // TODO#3-10 id=100인 고객을 enteringQueue에 등록하고 검증합니다.
+        enteringQueue.addCustomer(new Customer(100,"NHN아카데미100",100000));
 
+        assertEquals(100, enteringQueue.getQueueSize());
     }
 
     @Test
     @DisplayName("queue - poll test")
     void getCustomer() {
         // TODO#3-11 enteringQueue에서 enteringQueue.getCustomer() 호출 시 반환되는 값을 검증합니다.
+        enteringQueue.addCustomer(new Customer(111,"NHN아카데미100",100000));
 
+        Customer pollCustomer = enteringQueue.getCustomer();
+
+        assertEquals(99,enteringQueue.getQueueSize());
     }
 
     @Test
@@ -61,6 +71,12 @@ class EnteringQueueTest {
     void blockingTest() throws Exception {
         // TODO#3-12 producer Thread를 구현합니다.
         // id=100, id=101 고객을 추가합니다.
+        Thread producer = new Thread( () -> {
+
+        })
+
+//        enteringQueue.addCustomer(new Customer(100,"NHN아카데미100",100000));
+//        enteringQueue.addCustomer(new Customer(101,"NHN아카데미100",100000));
 
         // TODO#3-13 2초 대기 후 enteringQueue.getCustomer()를 호출하여 소비할 수 있도록 consumer Thread를 구현합니다.
 
