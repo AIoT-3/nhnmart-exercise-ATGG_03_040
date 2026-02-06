@@ -31,8 +31,9 @@ class EnteringQueueTest {
             Customer{id=99, name='NHN아카데미99', money=1000000}
             1~99 고객을 생성 후 enteringQueue 대기열에 등록합니다.
          */
-        
-
+        for ( int i = 1; i <= 99; i++) {
+            enteringQueue.addCustomer(new Customer(i, "NHN아카데미" + i, 1000000));
+        }
     }
 
     @Test
