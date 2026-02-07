@@ -53,14 +53,16 @@ public class CustomerGenerator implements Runnable {
         /* TODO#4-3 generate() 메서드를 이용해서 customer를 생성하고 enteringQueue에 등록합니다.
             - while 조건을 수정하세요.
         */
-        while (!Thread.currentThread().isInterrupted()){
+        while (!Thread.currentThread().isInterrupted() && enteringQueue.getQueueSize() < 100){
+            // 스레드가 외부에서 interrrupt라는 신호를 보내거나 입장 대기열의 큐사이즈가 100 미만일 때 까지는 반복해라.
             try {
                 // TODO#4-4 1초 간격으로 회원을 enteringQueue의 대기열에 등록합니다.
                 Thread.sleep(1000);
 
                 Customer customer = generate();
-                enteringQueue.addCustomer(customer);
                 log.debug("generate-customer:{}",customer);
+                enteringQueue.addCustomer(customer);
+
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             }
@@ -79,7 +81,7 @@ public class CustomerGenerator implements Runnable {
         Person person = fairy.person();
         long id = atomicId.incrementAndGet();
         String name = person.getFullName();
-        Customer customer = new Customer(id,name,DEFAULT_MONEY);
-        return customer;
+        Customer customerF = new Customer(id,name,DEFAULT_MONEY);
+        return customerF;
     }
 }

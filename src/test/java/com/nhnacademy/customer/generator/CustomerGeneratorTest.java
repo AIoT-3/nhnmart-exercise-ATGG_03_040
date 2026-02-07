@@ -53,7 +53,6 @@ class CustomerGeneratorTest {
 
         customerGeneratorThread.start();
         // TODO#4-10 10초 대기합니다.
-
         try {
             Thread.sleep(java.time.Duration.ofSeconds(10));
         } catch (InterruptedException e) {
@@ -67,9 +66,9 @@ class CustomerGeneratorTest {
 
         Assertions.assertAll(
                 // TODO#4-12 interrupt 발생 시 customerGeneratorThread의 상태가 TERMINATED 상태인지 검증
-                ()->Assertions.assertTrue(),
+                ()-> assertEquals(Thread.State.TERMINATED,customerGeneratorThread.getState()),
                 // TODO#4-13 enteringQueue(대기열) 최대 Queue Size가 5 <-- 10초 동안 최대 5명의 고객이 대기열에 등록되었는지 검증합니다.
-                ()->Assertions.assertTrue(true)
+                ()-> assertEquals(5, enteringQueue.getQueueSize())
         );
     }
 
